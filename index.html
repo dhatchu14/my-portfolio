@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhatchani Rajamanickam - Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+    <!-- Remapped to CSS Mesh Gradient Background -->
+
+    <style>
+        :root {
+            --bg-color: #06050f;
+            --primary: #4338e0;
+            --secondary: #9333ea;
+            --text-main: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --eyebrow: rgba(255, 255, 255, 0.35);
+            --border-color: rgba(255, 255, 255, 0.12);
+
+            --radius-card: 20px;
+            --radius-pill: 100px;
+
+            --font-heading: 'DM Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Mesh Background */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: drift 8s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            background: var(--primary);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            background: var(--secondary);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -4s;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(10%, 10%) scale(1.1);
+            }
+        }
+
+        /* Global Bold Glassmorphism */
+        .glass-bold {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: rgba(255, 255, 255, 0.6);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-card);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-bold:hover,
+        .skill-category-card:hover,
+        .project-horizontal-card:hover,
+        .process-tree-card:hover,
+        .service-card:hover,
+        .bento-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(147, 51, 234, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(147, 51, 234, 0.1);
+        }
+
+        /* Border-Beam Sweep Effect Layer */
+        .glass-bold::before,
+        .skill-category-card::before,
+        .project-horizontal-card::before,
+        .process-tree-card::before,
+        .service-card::before,
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(147, 51, 234, 0.05), rgba(67, 56, 224, 0.1), transparent);
+            transition: 0.8s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-bold:hover::before,
+        .skill-category-card:hover::before,
+        .project-horizontal-card:hover::before,
+        .process-tree-card:hover::before,
+        .service-card:hover::before,
+        .bento-card:hover::before {
+            left: 100%;
+        }
+
+        /* Typography Colors */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .eyebrow {
+            color: var(--eyebrow);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        h1.serif-large {
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-style: normal;
+            letter-spacing: -0.02em;
+        }
+
+        h2.section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 2rem;
+            font-family: 'DM Serif Display', serif;
+        }
+
+        h3.card-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtext {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Utilities */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ultra-Realistic Glass Borders */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 32px;
+            border-radius: 12px;
+            font-family: "Satoshi", "Inter", sans-serif;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 5;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-wrapper {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+
+        /* Optimized Glass Badges & Tags */
+        .hero-badge,
+        .hero-badge-new,
+        .badge,
+        .skill-tag,
+        .skill-pill,
+        .step-label,
+        .step-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-family: "Satoshi", "Inter", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skill-tag,
+        .skill-pill {
+            margin-bottom: 0;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .step-label,
+        .step-icon {
+            margin-bottom: 0.5rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge .dot,
+        .badge .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Specialized status indicator */
+        .footer-badge .dot,
+        .status-badge .dot {
+            background-color: #4ade80;
+            box-shadow: 0 0 10px #4ade80;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        /* About Section (Internal Image Layout) */
+        .about-section {
+            padding: 8rem 0;
+        }
+
+        .about-card-internal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            padding: 4rem;
+            width: 100%;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-left h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+            font-family: "Satoshi", sans-serif;
+            color: #ffffff;
+        }
+
+        .about-bio {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            max-width: 650px;
+            /* Increased for better flow */
+            text-align: justify;
+            /* Cleaner look for long text */
+        }
+
+
+
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1.5fr 1fr;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            align-items: baseline;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .timeline-row .role {
+            color: var(--home-text);
+        }
+
+        .timeline-row .date {
+            text-align: right;
+        }
+
+        .about-image-internal {
+            flex: 0 0 380px;
+            width: 380px;
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .about-image-internal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.8) contrast(1.1);
+        }
+
+        @media (max-width: 1100px) {
+            .about-card-internal {
+                flex-direction: column;
+                gap: 3rem;
+                padding: 3rem;
+            }
+
+            .about-image-internal {
+                flex: none;
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        /* Skills Grid Layout Modern */
+        .skills-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            /* Match glass-bold spec */
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: rgba(255, 255, 255, 0.6);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-card);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px rgba(0, 0, 0, 0.4);
+            padding: 2.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-category-title {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+            font-weight: 500;
+        }
+
+        .skill-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+
+
+        /* Projects List Modern */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .project-horizontal-card {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 3rem;
+            background: rgba(255, 255, 255, 0.08);
+            /* Match glass-bold spec */
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: rgba(255, 255, 255, 0.6);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-card);
+            padding: 3rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.75rem;
+            color: #ffffff;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .project-detail-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 800px) {
+            .project-detail-section {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .project-detail-box h4 {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-body);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-detail-box p {
+            color: var(--home-text-sec);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .project-impact p {
+            color: #86efac;
+            /* Subtle green for impact */
+            font-weight: 500;
+        }
+
+        /* Nav */
+        header {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: fit-content;
+            padding: 0.75rem 2.5rem;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-logo {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 120px;
+            padding-bottom: 120px;
+            position: relative;
+            background: transparent;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-family: "Satoshi", "Satoshi Placeholder", sans-serif;
+            font-size: 92px;
+            font-weight: 400;
+            letter-spacing: 0em;
+            line-height: 1em;
+            display: inline-block;
+            opacity: 1;
+            filter: blur(0px);
+            transform: none;
+            will-change: transform;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 1rem;
+            max-width: 1000px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .subtext {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero .btn-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+
+
+
+        /* Animated Dark Waves */
+        .smoke-waves {
+            display: none;
+            /* Removed for new CSS Mesh Background */
+        }
+
+        .wave {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .wave-left {
+            width: 50vw;
+            height: 150vh;
+            background: radial-gradient(ellipse at left, rgba(230, 230, 230, 0.45) 0%, transparent 60%);
+            top: -25vh;
+            left: -15vw;
+            filter: blur(90px);
+            animation: driftLeft 12s infinite alternate ease-in-out;
+        }
+
+        .wave-right {
+            width: 40vw;
+            height: 120vh;
+            background: radial-gradient(ellipse at right, rgba(200, 200, 200, 0.4) 0%, transparent 60%);
+            bottom: -10vh;
+            right: -10vw;
+            filter: blur(80px);
+            animation: driftRight 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes driftLeft {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(6vw, 5vh) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes driftRight {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(-5vw, -5vh) scale(1.15);
+                opacity: 0.8;
+            }
+        }
+
+        .scroll-down-indicator {
+
+            position: absolute;
+            bottom: 3rem;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            z-index: 2;
+        }
+
+        /* Masonry Grid */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            display: block;
+        }
+
+        .masonry-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .masonry-item-content {
+            padding: 2rem;
+            height: 100%;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(240, 240, 240, 0.4));
+        }
+
+        /* Generating different heights classes for masonry mix */
+        .h-tall {
+            min-height: 350px;
+        }
+
+        .h-square {
+            min-height: 280px;
+        }
+
+        .h-wide {
+            min-height: 220px;
+        }
+
+        .project-label {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.25rem;
+            font-family: var(--font-heading);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .project-stat {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .hover-pill {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: var(--text-main);
+            color: var(--surface-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        .masonry-item:hover .hover-pill {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .dark-profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--surface-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            min-height: 300px;
+        }
+
+        .dark-profile-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-profile-card p {
+            color: #aaaaaa;
+        }
+
+        /* About Section */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-photo-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-card);
+            aspect-ratio: 4/5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-photo-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .timeline {
+            border-left: 1px solid var(--border-color);
+            padding-left: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.8rem;
+            top: 0.25rem;
+            width: 10px;
+            height: 10px;
+            background: var(--text-main);
+            border-radius: 50%;
+        }
+
+        .timeline-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-date {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Process Tree View (3+2+1) */
+        .process-tree-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            align-items: center;
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .process-tree-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .process-tree-card {
+            position: relative;
+            overflow: hidden;
+            flex: 0 1 350px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: rgba(255, 255, 255, 0.6);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: var(--transition-smooth);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+            text-align: center;
+        }
+
+        .process-tree-card .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-tree-card .step-heading {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .process-tree-card .step-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .process-tree-card .step-number-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+
+        @media (max-width: 800px) {
+            .process-tree-card {
+                flex: 1 1 100%;
+                max-width: 500px;
+            }
+        }
+
+        /* Services Section */
+        .services-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        .service-photo {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-card);
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .floating-label {
+            position: absolute;
+            top: 2rem;
+            left: -2rem;
+            background: var(--surface-color);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card h4 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: transparent;
+            color: var(--surface-color);
+            padding: 6rem 0 2rem;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-bottom {
+            margin-top: 6rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Bento Grid Styles */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .bento-card {
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .bento-card {
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .bento-tag {
+            font-size: 0.7rem;
+            color: #9333ea;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .bento-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .bento-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .bento-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            margin-top: auto;
+        }
+
+        .bento-list li {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .bento-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #9333ea;
+            font-weight: bold;
+        }
+
+        .metric-highlight {
+            color: #ffffff;
+            font-weight: 800;
+            background: linear-gradient(90deg, #9333ea, #4338e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0 2px;
+        }
+
+        .bento-wide {
+            grid-column: span 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                padding: 4rem 0;
+            }
+
+            .about-bio {
+                max-width: 100%;
+            }
+
+            .masonry-grid {
+                column-count: 2;
+            }
+
+            .two-column,
+            .faq-layout,
+            .services-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .process-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .process-image-panel {
+                position: relative;
+                top: 0;
+                height: 300px;
+                min-height: auto;
+            }
+
+            .floating-label {
+                left: 1rem;
+            }
+
+            .faq-sticky-card {
+                position: relative;
+                top: 0;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bento-wide {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-wide {
+                grid-column: span 1;
+            }
+
+            .masonry-grid {
+                column-count: 1;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container flex-center">
+            <nav class="nav-links">
+                <a href="#new-about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#process">Process</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#academic-projects">Academic</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="hero-bg">
+        <div class="smoke-waves">
+            <div class="wave wave-left"></div>
+            <div class="wave wave-right"></div>
+        </div>
+        <div class="container flex-center" style="flex-direction: column;">
+            <div class="hero-badge-new fade-up">
+                ● Pioneering AI-Native Architecture
+            </div>
+            <h1 class="fade-up" style="transition-delay: 100ms; color: #ffffff;">I build AI systems that actually work
+                in production.</h1>
+            <p class="subtext fade-up"
+                style="transition-delay: 200ms; color: rgba(255, 255, 255, 0.9); max-width: 800px;">
+                I bridge the gap between advanced AI models and production-grade engineering. Specializing in agentic
+                workflows and high-performance frontends that help teams ship smarter.
+            </p>
+            <div class="btn-wrapper fade-up" style="transition-delay: 300ms;">
+                <a href="#expertise" class="btn hero-btn">View My Work</a>
+                <a href="#contact" class="btn btn-ghost hero-btn">Let’s Collaborate</a>
+            </div>
+        </div>
+
+        <div class="scroll-down-indicator fade-up" style="transition-delay: 400ms;">
+            <span>Scroll down</span>
+            <div class="line"></div>
+            <div class="mouse-icon"></div>
+            <div class="line"></div>
+            <span>to see expertise</span>
+        </div>
+    </section>
+
+    <main style="position: relative; z-index: 1;">
+
+        <!-- New About Section Replacing Projects Masonry -->
+        <div id="new-about" style="color: #ffffff;">
+            <section class="container about-section">
+                <div class="glass-bold about-card-internal fade-up">
+                    <div class="about-text">
+                        <h1>Meet Dhatchani Rajamanickam</h1>
+
+                        <p class="about-bio">
+                            I'm Dhatchani, an AI-Powered Frontend Engineer based in Tamil Nadu. I specialize in
+                            building
+                            systems
+                            where Claude agents scaffold code, audit PRs, and generate React hooks — blending clean
+                            architecture
+                            with agentic AI to ship faster and smarter, with a natural curiosity to understand why,
+                            what,
+                            when,
+                            and
+                            how things work. This mindset helps me approach problems deeply and deliver thoughtful,
+                            user-focused
+                            solutions. With experience in building responsive interfaces and managing complex
+                            requirements,
+                            I’ve
+                            developed strong analytical and problem-solving skills. I am looking for an opportunity
+                            to
+                            contribute
+                            to a dynamic team, continue expanding my skills and making a meaningful impact.
+                        </p>
+
+                        <div class="timeline-container">
+                            <div class="timeline-row">
+                                <span class="role">Frontend Developer</span>
+                                <span class="company">Steerwise</span>
+                                <span class="date">Currently</span>
+                            </div>
+                            <div class="timeline-row">
+                                <span class="role">Frontend Developer Intern</span>
+                                <span class="company">Steerwise Solutions</span>
+                                <span class="date">Dec 2024 – May 2025</span>
+                            </div>
+                            <div class="timeline-row">
+                                <span class="role">MCA Graduate</span>
+                                <span class="company">PSG College of Technology</span>
+                                <span class="date">2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-image-internal">
+                        <img src="Dhatchani.jpeg" alt="Dhatchani Rajamanickam">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+
+        <div style="color: #ffffff; width: 100%; border-top: 1px solid rgba(255,255,255,0.05);">
+            <!-- Skills Section -->
+            <section id="skills" class="section-padding container">
+                <div class="text-center" style="margin-bottom: 4rem; text-align: center;">
+                    <div class="hero-badge fade-up" style="margin: 0 auto 1.5rem;"><span class="dot"></span> Expertise
+                    </div>
+                    <h2 class="section-title fade-up" style="color:#ffffff;">Tools I Work With</h2>
+                    <p class="subtext fade-up" style="margin: 0 auto;">A full-stack of AI-native engineering skills —
+                        from
+                        agent orchestration to pixel-perfect frontend delivery.</p>
+                </div>
+
+                <div class="skills-grid-modern">
+                    <!-- Category 1 -->
+                    <div class="skill-category-card fade-up">
+                        <h3 class="skill-category-title">AI & Agents</h3>
+                        <div class="skill-pill-container">
+                            <span class="skill-pill">Claude SDK</span>
+                            <span class="skill-pill">Claude Code CLI</span>
+                            <span class="skill-pill">MCP Servers</span>
+                            <span class="skill-pill">Multi-Agent Systems</span>
+                            <span class="skill-pill">Cursor AI</span>
+                            <span class="skill-pill">Prompt Engineering</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="skill-category-card fade-up" style="transition-delay: 100ms;">
+                        <h3 class="skill-category-title">Frontend</h3>
+                        <div class="skill-pill-container">
+                            <span class="skill-pill">React</span>
+                            <span class="skill-pill">TypeScript</span>
+                            <span class="skill-pill">Tailwind CSS</span>
+                            <span class="skill-pill">HTML5/CSS3</span>
+                            <span class="skill-pill">CSS clamp()</span>
+                            <span class="skill-pill">Design Tokens</span>
+                            <span class="skill-pill">shadcn</span>
+                            <span class="skill-pill">Ant Design</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="skill-category-card fade-up" style="transition-delay: 200ms;">
+                        <h3 class="skill-category-title">Testing & QA</h3>
+                        <div class="skill-pill-container">
+                            <span class="skill-pill">Playwright</span>
+                            <span class="skill-pill">Storybook</span>
+                            <span class="skill-pill">Chromatic</span>
+                            <span class="skill-pill">MSW</span>
+                            <span class="skill-pill">Visual Regression</span>
+                            <span class="skill-pill">CI/CD</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div class="skill-category-card fade-up">
+                        <h3 class="skill-category-title">Backend & Data</h3>
+                        <div class="skill-pill-container">
+                            <span class="skill-pill">FastAPI</span>
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">PostgreSQL</span>
+                            <span class="skill-pill">Kafka</span>
+                            <span class="skill-pill">REST APIs</span>
+                            <span class="skill-pill">SQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 5 -->
+                    <div class="skill-category-card fade-up" style="transition-delay: 100ms;">
+                        <h3 class="skill-category-title">Engineering Principles</h3>
+                        <div class="skill-pill-container">
+                            <span class="skill-pill">Clean Architecture</span>
+                            <span class="skill-pill">Atomic Design</span>
+                            <span class="skill-pill">DRY</span>
+                            <span class="skill-pill">KISS</span>
+                            <span class="skill-pill">YAGNI</span>
+                            <span class="skill-pill">Separation of Concerns</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 6 -->
+                    <div class="skill-category-card fade-up" style="transition-delay: 200ms;">
+                        <h3 class="skill-category-title">Tools</h3>
+                        <div class="skill-pill-container">
+                            <span class="skill-pill">Docker</span>
+                            <span class="skill-pill">Git</span>
+                            <span class="skill-pill">Figma</span>
+                            <span class="skill-pill">AWS</span>
+                            <span class="skill-pill">Postman</span>
+                            <span class="skill-pill">Bitbucket</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process Section -->
+            <section id="process" class="section-padding container">
+                <div class="text-center" style="margin-bottom: 4rem; text-align: center;">
+                    <div class="hero-badge status-badge fade-up" style="margin: 0 auto 1.5rem;">
+                        <span class="dot"></span> Engineering Process
+                    </div>
+                    <h2 class="section-title fade-up" style="color:#ffffff;">Process</h2>
+                    <p class="subtext fade-up" style="margin: 0 auto 2rem;">Building AI-native systems that scale — with
+                        precision, speed, and zero compromise on quality.</p>
+                    <div class="btn-wrapper fade-up" style="justify-content: center; margin-top: 2rem;">
+                        <a href="#contact" class="btn btn-filled">Book a Call</a>
+                        <a href="#expertise" class="btn hero-btn">See Expertise</a>
+                    </div>
+                </div>
+
+                <div class="process-tree-container fade-up">
+                    <!-- Row 1 (3 Cards) -->
+                    <div class="process-tree-row">
+                        <div class="process-tree-card">
+                            <span class="step-number-badge">Step 01</span>
+                            <div class="step-icon">🔍</div>
+                            <h4 class="step-heading">Understand</h4>
+                            <p class="step-desc">I begin with first-principles thinking, dissecting your business logic
+                                and
+                                user needs to ensure every design choice serves a precise purpose.</p>
+                        </div>
+                        <div class="process-tree-card">
+                            <span class="step-number-badge">Step 02</span>
+                            <div class="step-icon">🧠</div>
+                            <h4 class="step-heading">Architect</h4>
+                            <p class="step-desc">I design the agentic infrastructure, defining how Claude agents, MCP
+                                servers, and React components will interact to create a self-sustaining ecosystem.</p>
+                        </div>
+                        <div class="process-tree-card">
+                            <span class="step-number-badge">Step 03</span>
+                            <div class="step-icon">⚡</div>
+                            <h4 class="step-heading">Build</h4>
+                            <p class="step-desc">Using the Claude Code CLI and custom scaffolding agents, I rapidly
+                                transform architectural blueprints into high-performance, type-safe code.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 (2 Cards) -->
+                    <div class="process-tree-row">
+                        <div class="process-tree-card">
+                            <span class="step-number-badge">Step 04</span>
+                            <div class="step-icon">🎭</div>
+                            <h4 class="step-heading">Test</h4>
+                            <p class="step-desc">Every feature is rigorously validated through Playwright E2E suites and
+                                AI-powered visual regression analysis across 6+ viewport resolutions.</p>
+                        </div>
+                        <div class="process-tree-card">
+                            <span class="step-number-badge">Step 05</span>
+                            <div class="step-icon">🚀</div>
+                            <h4 class="step-heading">Ship</h4>
+                            <p class="step-desc">I deliver clean, production-ready systems that are ready to scale,
+                                ensuring a seamless handoff with comprehensive documentation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Row 3 (1 Card) -->
+                    <div class="process-tree-row">
+                        <div class="process-tree-card">
+                            <span class="step-number-badge">Step 06</span>
+                            <div class="step-icon">📈</div>
+                            <h4 class="step-heading">Sustain & Scale</h4>
+                            <p class="step-desc">I implement continuous observation and agentic maintenance loops,
+                                ensuring your platform evolves as fast as the AI landscape.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Professional Expertise Section -->
+            <section id="expertise" class="section-padding container">
+                <div class="text-center" style="margin-bottom: 4rem; text-align: center;">
+                    <div class="hero-badge status-badge fade-up" style="margin: 0 auto 1.5rem;">
+                        <span class="dot"></span> Career
+                    </div>
+                    <h2 class="section-title fade-up" style="color:#ffffff;">Professional Expertise</h2>
+                    <p class="subtext fade-up" style="margin: 0 auto;">High-impact engineering systems built for scale
+                        and efficiency.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Card 1: Agentic Architect (Wide) -->
+                    <div class="bento-card bento-wide fade-up">
+                        <span class="bento-tag">Featured Impact</span>
+                        <h3 class="bento-title">Agentic Architect: <br>Automated Frontend Scaffolding</h3>
+                        <p class="bento-desc">Architected a production multi-agent system using <b>Claude Code CLI</b>
+                            and <b>MCP</b> to automate enterprise-grade frontend setups.</p>
+                        <ul class="bento-list">
+                            <li>Reduced initial feature setup time by <span class="metric-highlight">~60%</span></li>
+                            <li>Ensured <span class="metric-highlight">100% adherence</span> to internal design tokens
+                            </li>
+                            <li>Eliminated manual boilerplate via custom <b>MCP Service Layers</b></li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2: Custom MCP Infrastructure -->
+                    <div class="bento-card fade-up" style="transition-delay: 100ms;">
+                        <span class="bento-tag">Infrastructure</span>
+                        <h3 class="bento-title">Custom MCP API Indexing</h3>
+                        <p class="bento-desc">Developed internal servers that index API schemas, allowing agents to
+                            generate <b>Typescript Hooks</b> instantly.</p>
+                        <ul class="bento-list">
+                            <li>Zero manual boilerplating</li>
+                            <li>Fully typesafe React services</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3: Self-Healing QA -->
+                    <div class="bento-card fade-up">
+                        <span class="bento-tag">Quality Assurance</span>
+                        <h3 class="bento-title">Self-Healing <br>Playwright Pipeline</h3>
+                        <p class="bento-desc">Leveraged <b>LLMs</b> to analyze visual diffs and suggest CSS fixes
+                            automatically across 6+ resolutions.</p>
+                        <ul class="bento-list">
+                            <li><span class="metric-highlight">~40% reduction</span> in regression bugs</li>
+                            <li>Automated visual smoke tests</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 4: Storybook & Visual TDD -->
+                    <div class="bento-card fade-up" style="transition-delay: 100ms;">
+                        <span class="bento-tag">Design Ops</span>
+                        <h3 class="bento-title">Visual TDD with Storybook</h3>
+                        <p class="bento-desc">Integrated <b>Chromatic</b> for pixel-perfect parity between Figma designs
+                            and production code.</p>
+                        <ul class="bento-list">
+                            <li>Pixel-perfect UI consistency</li>
+                            <li>High-fidelity offline development</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 5: Scalable Full-Stack -->
+                    <div class="bento-card fade-up" style="transition-delay: 200ms;">
+                        <span class="bento-tag">Full-Stack</span>
+                        <h3 class="bento-title">Scalable Systems & SDLC</h3>
+                        <p class="bento-desc">Built real-time event interfaces handling <b>500+ concurrent</b> events
+                            using <b>Kafka</b> and DDD.</p>
+                        <ul class="bento-list">
+                            <li>Reduced message drop rates</li>
+                            <li>Agile SDLC delivery</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Portfolio Section -->
+            <section id="academic-projects" class="section-padding container">
+                <div class="text-center" style="margin-bottom: 4rem; text-align: center;">
+                    <div class="hero-badge status-badge fade-up" style="margin: 0 auto 1.5rem;">
+                        <span class="dot"></span> Academic
+                    </div>
+                    <h2 class="section-title fade-up" style="color:#ffffff;">Academic Portfolio</h2>
+                    <p class="subtext fade-up" style="margin: 0 auto;">Foundational college projects and
+                        technical
+                        exploration.</p>
+                </div>
+
+                <div class="projects-list">
+
+                    <!-- Project 7: Academic -->
+                    <div class="project-horizontal-card fade-up">
+                        <div class="project-info">
+                            <div class="hero-badge status-badge"
+                                style="margin: 0; width: fit-content; font-size: 0.65rem; padding: 0.2rem 0.6rem; margin-bottom: 0.8rem; background: rgba(255,255,255,0.05);">
+                                Academic</div>
+                            <h3>Cyber Crime Management System</h3>
+                            <div class="skill-pill-container">
+                                <span class="skill-pill">Python</span>
+                                <span class="skill-pill">SQL</span>
+                                <span class="skill-pill">Security</span>
+                            </div>
+                        </div>
+                        <div class="project-detail-section">
+                            <div class="project-detail-box">
+                                <h4>What</h4>
+                                <p>Web-based system for reporting and managing cybercrime cases.
+                                    Designed secure
+                                    database schema and role-based access for investigators.</p>
+                            </div>
+                            <div class="project-detail-box project-impact">
+                                <h4>Impact</h4>
+                                <p>Secure access controls<br>Structured records</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 8: Academic -->
+                    <div class="project-horizontal-card fade-up">
+                        <div class="project-info">
+                            <div class="hero-badge status-badge"
+                                style="margin: 0; width: fit-content; font-size: 0.65rem; padding: 0.2rem 0.6rem; margin-bottom: 0.8rem; background: rgba(255,255,255,0.05);">
+                                Academic</div>
+                            <h3>EntertainmentVerse</h3>
+                            <div class="skill-pill-container">
+                                <span class="skill-pill">Express.js</span>
+                                <span class="skill-pill">MongoDB</span>
+                                <span class="skill-pill">MVC</span>
+                            </div>
+                        </div>
+                        <div class="project-detail-section">
+                            <div class="project-detail-box">
+                                <h4>What</h4>
+                                <p>MVC-based event management web application for organizers. Built
+                                    scalable database
+                                    models for bookings and a responsive user dashboard.</p>
+                            </div>
+                            <div class="project-detail-box project-impact">
+                                <h4>Impact</h4>
+                                <p>User-friendly dashboard<br>Responsive design</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 9: Academic -->
+                    <div class="project-horizontal-card fade-up">
+                        <div class="project-info">
+                            <div class="hero-badge status-badge"
+                                style="margin: 0; width: fit-content; font-size: 0.65rem; padding: 0.2rem 0.6rem; margin-bottom: 0.8rem; background: rgba(255,255,255,0.05);">
+                                Academic</div>
+                            <h3>LawLens</h3>
+                            <div class="skill-pill-container">
+                                <span class="skill-pill">Kotlin</span>
+                                <span class="skill-pill">Firebase</span>
+                                <span class="skill-pill">Android</span>
+                            </div>
+                        </div>
+                        <div class="project-detail-section">
+                            <div class="project-detail-box">
+                                <h4>What</h4>
+                                <p>Android app providing access to legal sections (IPC, CrPC, CPC).
+                                    Features real-time
+                                    Firestore retrieval and intuitive emergency contacts UI.</p>
+                            </div>
+                            <div class="project-detail-box project-impact">
+                                <h4>Impact</h4>
+                                <p>Real-time data retrieval<br>Intuitive Android UI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 10: Academic -->
+                    <div class="project-horizontal-card fade-up">
+                        <div class="project-info">
+                            <div class="hero-badge status-badge"
+                                style="margin: 0; width: fit-content; font-size: 0.65rem; padding: 0.2rem 0.6rem; margin-bottom: 0.8rem; background: rgba(255,255,255,0.05);">
+                                Academic</div>
+                            <h3>LegalLease</h3>
+                            <div class="skill-pill-container">
+                                <span class="skill-pill">React</span>
+                                <span class="skill-pill">Flask</span>
+                                <span class="skill-pill">OCR & NLP</span>
+                            </div>
+                        </div>
+                        <div class="project-detail-section">
+                            <div class="project-detail-box">
+                                <h4>What</h4>
+                                <p>Automated legal document classification using OCR and NLP. Extracts
+                                    text from scans
+                                    and applies preprocessing for efficient management.</p>
+                            </div>
+                            <div class="project-detail-box project-impact">
+                                <h4>Impact</h4>
+                                <p>Automated OCR extraction<br>NLP text processing</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="container" style="text-align: center;">
+                <div class="status-badge" style="margin-bottom: 2rem;">
+                    <span class="dot"></span> Available For Work
+                </div>
+                <h2 class="serif-large" style="margin-bottom: 3rem;">Let's build something.</h2>
+                <div class="btn-wrapper flex-center" style="margin-bottom: 5rem;">
+                    <a href="mailto:dhatchani.manickam@gmail.com" class="btn">Email Me</a>
+                    <a href="https://linkedin.com/in/dhatchani-rajamanickam-895a1b265" target="_blank"
+                        class="btn btn-ghost">LinkedIn</a>
+                </div>
+
+                <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3rem;">
+                    <div class="footer-links">
+                        <a href="tel:+918438652232" style="color: rgba(255,255,255,0.6);">+91
+                            8438652232</a>
+                        <a href="https://github.com/dhatchu14" target="_blank"
+                            style="color: rgba(255,255,255,0.6);">GitHub</a>
+                    </div>
+                    <div style="color: rgba(255,255,255,0.4); font-size: 0.9rem; margin-top: 1rem;">
+                        &copy; <span id="year"></span> Dhatchani Rajamanickam. Fully Agentic.
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script>
+            // Set Year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Intersection Observer for Fade Up Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // FAQ Accordion
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const content = header.nextElementSibling;
+                    const isActive = item.classList.contains('active');
+
+                    // Close all other accordions
+                    document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            // Clone marquee items for seamless infinite scroll
+            function cloneMarqueeItems(id) {
+                const container = document.getElementById(id);
+                if (container) {
+                    const itemsStr = container.innerHTML;
+                    container.innerHTML += itemsStr;
+                }
+            }
+
+            cloneMarqueeItems('tech-marquee1');
+            cloneMarqueeItems('recent-works-marquee');
+        </script>
+    </main>
+</body>
+
+</html>

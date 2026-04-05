@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Dhatchani Rajamanickam</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #06050f;
+            --primary: #4338e0;
+            --secondary: #9333ea;
+            --text-main: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --eyebrow: rgba(255, 255, 255, 0.35);
+            --border-color: rgba(255, 255, 255, 0.12);
+
+            --radius-card: 20px;
+            --radius-pill: 100px;
+
+            --font-heading: 'DM Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Mesh Background */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: drift 8s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            background: var(--primary);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            background: var(--secondary);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -4s;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(10%, 10%) scale(1.1);
+            }
+        }
+
+
+        /* Glass Utility */
+        .glass-bold {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: rgba(255, 255, 255, 0.6);
+            border-left-color: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-card);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* About Section Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .about-section {
+            padding: 10rem 0 8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-card-internal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            padding: 4rem;
+            width: 100%;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-card-internal h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .about-bio {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Timeline */
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1.5fr 1fr;
+            gap: 1rem;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            align-items: center;
+        }
+
+        .timeline-row .role {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .timeline-row .date {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.6;
+        }
+
+        /* Internal Image */
+        .about-image-internal {
+            flex: 0 0 380px;
+            width: 380px;
+            aspect-ratio: 4/5;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .about-image-internal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.8) contrast(1.1);
+        }
+
+        @media (max-width: 1100px) {
+            .about-card-internal {
+                flex-direction: column;
+                gap: 4rem;
+                padding: 3rem;
+            }
+
+            .about-image-internal {
+                flex: none;
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+
+            .timeline-row {
+                grid-template-columns: 1fr;
+                gap: 0.25rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .timeline-row .date {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+
+    <main class="container about-section">
+        <div class="glass-bold about-card-internal fade-up">
+            <div class="about-text">
+                <h1>Meet Dhatchani Rajamanickam</h1>
+
+                <p class="about-bio">
+                    I'm Dhatchani, an AI-Powered Frontend Engineer based in Tamil Nadu. I specialise in building
+                    systems
+                    where Claude agents scaffold code, audit PRs, and generate React hooks — blending clean
+                    architecture
+                    with agentic AI to ship faster and smarter.
+                </p>
+
+
+                <div class="timeline-container">
+                    <div class="timeline-row">
+                        <span class="role">Frontend Developer</span>
+                        <span class="company">Steerwise</span>
+                        <span class="date">Currently</span>
+                    </div>
+                    <div class="timeline-row">
+                        <span class="role">Frontend Developer Intern</span>
+                        <span class="company">Steerwise Solutions</span>
+                        <span class="date">Dec '24 – May '25</span>
+                    </div>
+                    <div class="timeline-row">
+                        <span class="role">MCA Graduate</span>
+                        <span class="company">PSG College of Tech</span>
+                        <span class="date">2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-image-internal">
+                <img src="Dhatchani.jpeg" alt="Dhatchani Rajamanickam">
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
